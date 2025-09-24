@@ -340,7 +340,9 @@
                 {emp.role !== "hr" && (
                   <p className="text-gray-600 text-sm">
                     <strong>Assigned HR:</strong>{"Mr/Ms. "}
-                    {emp.assignedHr.name}
+                    {emp.assignedHr
+      ? `Mr/Ms. ${emp.assignedHr.name} (${emp.assignedHr.email})`
+      : "Not Assigned"}
                     {/* {emp.assignedHr
                       ? `${HrDetails.find((hr) => hr._id === emp.assignedHr)?.name || "Unknown"} (${
                           HrDetails.find((hr) => hr._id === emp.assignedHr)?.email || "No email"
