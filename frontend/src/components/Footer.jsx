@@ -1,9 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { FaEnvelope, FaPhone, FaFacebookF, FaLinkedinIn } from "react-icons/fa";
+import { ThemeContext } from "../context/ThemeContext";
 
 const Footer = () => {
   const [currentTime, setCurrentTime] = useState("");
   const [currentDate, setCurrentDate] = useState("");
+  const { theme } = useContext(ThemeContext);
 
   useEffect(() => {
     const updateDateTime = () => {
@@ -35,12 +37,12 @@ const Footer = () => {
   }, []);
 
   return (
-    <footer className="w-full bg-[#121223] text-white mt-auto">
+    <footer className={`${theme === "dark" ? "bg-[#121223] text-white" : "bg-white text-gray-800"} w-full mt-auto`}>
       {/* Footer Top Content */}
       <div className="relative container mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Hyderabad Office */}
         <div>
-          <h3 className="text-blue-500 font-semibold text-lg mb-3">
+          <h3 className={`${theme === "dark" ? "text-blue-400" : "text-blue-500"} font-semibold text-lg mb-3`}>
             Hyderabad Office
           </h3>
           <p className="text-sm leading-relaxed">
@@ -54,7 +56,7 @@ const Footer = () => {
 
         {/* Vijayawada Office */}
         <div>
-          <h3 className="text-blue-500 font-semibold text-lg mb-3">
+          <h3 className={`${theme === "dark" ? "text-blue-400" : "text-blue-500"} font-semibold text-lg mb-3`}>
             Vijayawada Office
           </h3>
           <p className="text-sm leading-relaxed">
@@ -68,7 +70,7 @@ const Footer = () => {
 
         {/* Contact Info + Clock */}
         <div className="relative">
-          <h3 className="text-blue-500 font-semibold text-lg mb-3">
+          <h3 className={`${theme === "dark" ? "text-blue-400" : "text-blue-500"} font-semibold text-lg mb-3`}>
             Contact Info
           </h3>
           <p className="flex items-center text-sm mb-2">
@@ -80,7 +82,7 @@ const Footer = () => {
             +91-9063097733
           </p>
 
-          <h3 className="text-blue-500 font-semibold text-lg mb-3">
+          <h3 className={`${theme === "dark" ? "text-blue-400" : "text-blue-500"} font-semibold text-lg mb-3`}>
             Follow Us
           </h3>
           <div className="flex space-x-3">
@@ -99,15 +101,15 @@ const Footer = () => {
           </div>
 
           {/* Clock Section */}
-          <div className="absolute top-0 right-0 bg-gray-700 px-4 py-2 rounded-lg text-right">
-            <div className="text-blue-400 text-lg font-bold">{currentTime}</div>
-            <div className="text-xs text-gray-200">{currentDate}</div>
+          <div className="absolute top-0 right-0 px-4 py-2 rounded-lg text-right" style={{ background: theme === "dark" ? "#1f2937" : "#e5e7eb" }}>
+            <div className={`${theme === "dark" ? "text-blue-400" : "text-blue-700"} text-lg font-bold`}>{currentTime}</div>
+            <div className={`${theme === "dark" ? "text-gray-300" : "text-gray-600"} text-xs`}>{currentDate}</div>
           </div>
         </div>
       </div>
 
       {/* Footer Bottom */}
-      <div className="border-t border-gray-700 text-center py-2 text-gray-400 text-sm">
+      <div className={`${theme === "dark" ? "border-t border-gray-700 text-gray-400" : "border-t border-gray-200 text-gray-600"} text-center py-2 text-sm`}>
         © 2025. All Rights Reserved. KodeBloom Technology and Services Pvt. Ltd.
       </div>
     </footer>
